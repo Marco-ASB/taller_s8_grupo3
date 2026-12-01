@@ -1,7 +1,7 @@
 // Importa la librería principal de Material Design de Flutter.
 import 'package:flutter/material.dart';
-// Importa la pantalla de aplicación que está en la carpeta diseño.
-import 'package:taller_s8_grupo3/diseño/aplicacion.dart';
+// Importa la pantalla de aplicación que está en la carpeta diseno.
+import 'package:taller_s8_grupo3/diseno/aplicacion.dart';
 
 // Define la clase LoginScreen que es un StatefulWidget porque maneja estado (texto).
 class LoginScreen extends StatefulWidget {

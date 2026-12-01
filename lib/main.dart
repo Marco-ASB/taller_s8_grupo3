@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:taller_s8_grupo3/diseño/login.dart';
+import 'package:taller_s8_grupo3/diseno/login.dart';
 
 void main() {
   runApp(const MyApp());

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:taller_s8_grupo3/diseño/perfil.dart';
-import 'package:taller_s8_grupo3/diseño/aplicacion.dart';
+import 'package:taller_s8_grupo3/diseno/perfil.dart';
+import 'package:taller_s8_grupo3/diseno/aplicacion.dart';
 
 
 class InicioScreen extends StatelessWidget {

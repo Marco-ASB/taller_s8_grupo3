@@ -1,10 +1,10 @@
-import 'package:flutter/material.dart';
-import 'package:taller_s8_grupo3/dise%C3%B1o/aplicacion.dart';
-import 'package:taller_s8_grupo3/dise%C3%B1o/inicio.dart';
+import 'package:flutter/material.dart'; // Importa los widgets de Material
+import 'package:taller_s8_grupo3/diseno/inicio.dart';
+import 'package:taller_s8_grupo3/diseno/perfil.dart';
 
-class PerfilScreen extends StatelessWidget {
+class AplicacionScreen extends StatelessWidget { // Pantalla estática (Stateless)
   final String usuario;
-  const PerfilScreen({super.key, required this.usuario});
+  const AplicacionScreen({super.key, required this.usuario}); // Constructor con key
 
   @override
   Widget build(BuildContext context) {
@@ -12,7 +12,7 @@ class PerfilScreen extends StatelessWidget {
       appBar: AppBar(
         backgroundColor: Colors.blue, // Color azul de la captura
         foregroundColor: Colors.white, // Texto blanco
-        title: const Text('Perfil Usuario', style: TextStyle(fontFamily: 'serif', fontSize: 20)), // Título de la pantalla
+        title: const Text('Aplicación', style: TextStyle(fontFamily: 'serif', fontSize: 20)), // Título de la pantalla
 
         // Aquí está la modificación: Forzamos el botón del menú
         leading: Builder(
@@ -24,23 +24,9 @@ class PerfilScreen extends StatelessWidget {
             },
           ),
         ),
-
-        actions: [
-          TextButton.icon(
-            onPressed: () {
-              Navigator.push(context, MaterialPageRoute(builder: (context) =>  AplicacionScreen(usuario: usuario,))); // Retorna a AplicacionScreen
-            },
-            icon: const Icon(Icons.arrow_back, color: Colors.white),
-            label: const Text(
-              'Regresar',
-              style: TextStyle(color: Colors.white, fontSize: 16),
-            ),
-          )
-        ],
-
       ),
 
-
+      // El Drawer (Menú lateral)
       drawer: Drawer(
         child: ListView(
           padding: EdgeInsets.zero, // Quita margen superior
@@ -73,7 +59,7 @@ class PerfilScreen extends StatelessWidget {
               onTap: () {
                 Navigator.pop(context); // Cierra el menú
                 Navigator.push(context,
-                    MaterialPageRoute(builder: (context) => InicioScreen(usuario: usuario))); // Navega a HomeScreen
+                    MaterialPageRoute(builder: (context) => InicioScreen(usuario: usuario,))); // Navega a HomeScreen
 
               },
             ),
@@ -83,9 +69,9 @@ class PerfilScreen extends StatelessWidget {
               leading: const Icon(Icons.person), // Ícono
               title: const Text('Perfil'), // Texto
               onTap: () {
-                Navigator.pop(context); // Cierra el menú
-                Navigator.push(context,
-                    MaterialPageRoute(builder: (context) => PerfilScreen(usuario: usuario,))); // Navega a PerfilScreen
+               Navigator.pop(context); // Cierra el menú
+              Navigator.push(context,
+              MaterialPageRoute(builder: (context) => PerfilScreen(usuario: usuario,))); // Navega a PerfilScreen
 
               },
             ),
@@ -102,7 +88,7 @@ class PerfilScreen extends StatelessWidget {
 
             // Opción 4: Cerrar sesión
             ListTile(
-              leading: const Icon(Icons.exit_to_app), // Ícono
+              leading: const Icon(Icons.login_outlined), // Ícono
               title: const Text('Cerrar sesión'), // Texto
               onTap: () {
                 Navigator.pop(context); // 1. Cierra el menú lateral
@@ -112,30 +98,22 @@ class PerfilScreen extends StatelessWidget {
             ),
           ],
         ),
-
       ),
 
+      // El cuerpo de la pantalla
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center, // Centrado vertical
           children: [
-            Icon(Icons.account_circle , size: 100, color: Colors.blue[400]), // Ícono grande de ventana
-            const SizedBox(height: 80), // Separador
-            const Text(
-              'Datos Del Usuario', // Texto de bienvenida
-              style: TextStyle(fontSize: 18, color: Colors.black54, fontFamily: 'serif', fontWeight: FontWeight.bold),
-            ),
+            Icon(Icons.web, size: 80, color: Colors.blue[400]), // Ícono grande de ventana
             const SizedBox(height: 20), // Separador
             Text(
-              'Usuario: $usuario', // Texto de bienvenida
-              style: const TextStyle(fontSize: 18, color: Colors.black54, fontFamily: 'serif'),
+                'Bienvenido, $usuario', // Texto de bienvenida
+              style: TextStyle(fontSize: 18, color: Colors.black54),
             ),
           ],
         ),
       ),
-
-
-
     );
   }
 }
